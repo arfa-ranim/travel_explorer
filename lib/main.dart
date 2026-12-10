@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'providers/countries_provider.dart';
+import 'providers/favorites_provider.dart';
 import 'screens/explore_screen.dart';
 
 void main() {
@@ -9,6 +10,7 @@ void main() {
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => CountriesProvider()..load()),
+        ChangeNotifierProvider(create: (_) => FavoritesProvider()..load()),
       ],
       child: const TravelApp(),
     ),
