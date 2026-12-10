@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../models/country.dart';
 import '../providers/favorites_provider.dart';
 import '../widgets/weather_card.dart';
+import 'add_trip_screen.dart';
 
 class DetailScreen extends StatelessWidget {
   const DetailScreen({super.key, required this.country});
@@ -51,6 +52,17 @@ class DetailScreen extends StatelessWidget {
               country.currency.isEmpty ? 'N/A' : country.currency),
           const SizedBox(height: 16),
           WeatherCard(country: country), // 2nd API (Open-Meteo)
+          const SizedBox(height: 16),
+          ElevatedButton.icon(
+            icon: const Icon(Icons.flight_takeoff),
+            label: const Text('Plan a trip'),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => AddTripScreen(country: country),
+              ),
+            ),
+          ),
         ],
       ),
     );

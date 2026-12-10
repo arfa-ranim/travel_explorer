@@ -108,7 +108,8 @@ class ExploreScreen extends StatelessWidget {
               mainAxisSpacing: 8,
             ),
             itemCount: list.length,
-            itemBuilder: (context, i) => CountryCard(country: list[i]),
+            itemBuilder: (context, i) =>
+                CountryCard(key: ValueKey(list[i].name), country: list[i]),
           ),
         );
     }
