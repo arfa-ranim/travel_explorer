@@ -20,6 +20,7 @@ class CountryCard extends StatelessWidget {
               country.flagUrl,
               width: double.infinity,
               fit: BoxFit.cover,
+              webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
               errorBuilder: (_, __, ___) => const Icon(Icons.flag, size: 48),
             ),
           ),
