@@ -28,6 +28,17 @@ class _WeatherCardState extends State<WeatherCard> {
     return WeatherService().fetch(widget.country.lat, widget.country.lng);
   }
 
+  // Picks an icon from the weather code (same ranges as description).
+  IconData _iconFor(int code) {
+    if (code == 0) return Icons.wb_sunny;
+    if (code <= 3) return Icons.wb_cloudy;
+    if (code <= 48) return Icons.foggy;
+    if (code <= 67) return Icons.water_drop;
+    if (code <= 77) return Icons.ac_unit;
+    if (code <= 82) return Icons.umbrella;
+    return Icons.thunderstorm;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Card(
@@ -53,7 +64,7 @@ class _WeatherCardState extends State<WeatherCard> {
             final w = snapshot.data!;
             return Row(
               children: [
-                const Icon(Icons.wb_sunny, size: 40, color: Colors.orange),
+                Icon(_iconFor(w.code), size: 40, color: Colors.orange),
                 const SizedBox(width: 16),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
