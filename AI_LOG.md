@@ -20,3 +20,12 @@
 - Favorites were lost between runs because Flutter web picks a new port each time, and browser storage belongs to one address. Fix: `--web-port=8080` in the run arguments.
 - Data was lost when I closed the Chrome window with X. I learned to stop the app with the Stop button in Android Studio, or to test with a browser reload.
 - After a search, the Japan card showed the Azerbaijan flag because the grid reused old cards. Fix: `key: ValueKey(list[i].name)` on each `CountryCard`.
+
+
+## Entry 3: Weather icon and personal twist
+**What I asked:** Why the weather icon was always a sun (even with "Rain"), and how to add the Trip budget twist.
+**What the AI produced:** A small `_iconFor(code)` method in `WeatherCard`, and the code for `CurrencyService` and `BudgetCard`.
+**What was wrong and what I changed:**
+- The first weather card always showed a sun icon. Now the icon is chosen from the weather code, in the widget (UI layer), not in the model.
+- One run failed with "Unable to find suitable Visual Studio toolchain" because Android Studio had switched the device to Windows. I switched it back to Chrome.
+- I tested the twist on several countries: Japan converts correctly (50 EUR = 8721 JPY), and unsupported currencies (AFN, BIF, TND) show a clear message.

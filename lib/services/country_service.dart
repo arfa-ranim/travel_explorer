@@ -6,7 +6,7 @@ import 'package:http/http.dart' as http;
 import '../models/country.dart';
 import 'api_exception.dart';
 
-// The key arrives at run time from env.json (never written in the code).
+// The key arrives at run time from env.json
 const apiKey = String.fromEnvironment('RC_API_KEY');
 
 const _fields = 'names.common,codes.alpha_2,flag.url_png,capitals,region,'
